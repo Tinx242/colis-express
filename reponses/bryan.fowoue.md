@@ -9,4 +9,4 @@ B1. Trois mauvaises pratiques : 1 - Nom de variables pas tres explicites. Correc
 
 B2. La cause de ce bug est le manque de return dans la fonction. Ce se return, le code execute une fonction qui ne retourne rien
 
-
+B3. Sans executé, la fonction doit renvoyer : le poids de tout les colis present dans la liste des colis avec le statut "retour" et arrondir à une decimale
