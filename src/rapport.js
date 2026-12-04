@@ -1,11 +1,11 @@
-import { getColisLivres } from "./stock.js";
+import { listeColisEnStock } from "./stock.js";
 
 // Génère le rapport de stock
 export function genererRapport(d, j, entrepot) {
   let tmp = "";
   const debug = false;
   tmp += `=== Rapport de stock · Entrepôt ${entrepot} · ${j} ===\n`;
-  const x = getColisLivres(d);
+  const x = listeColisEnStock(d);
   tmp += `Colis en stock : ${x.length}\n`;
   let n = 0;
   for (let i = 0; i < x.length; i++) {
