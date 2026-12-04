@@ -34,9 +34,11 @@ export function poidsTotal(liste) {
  * Renvoie le nombre de jours entiers passés depuis l'arrivée du colis.
  * aujourdHui est une date au format "AAAA-MM-JJ".
  */
-export function joursEnStock(c, aujourdHui) {
-  const ms = new Date(aujourdHui) - new Date(c.dateArrivee);
-  return Math.floor(ms / (1000 * 60 * 60 * 24));
+
+//changement des noms de variables : c->colisCible, ms->nbreJours
+export function joursEnStock(colisCible, aujourdHui) {
+  const nbreJours = new Date(aujourdHui) - new Date(colisCible.dateArrivee);
+  return Math.floor(nbreJours / (1000 * 60 * 60 * 24));
 }
 
 /**
