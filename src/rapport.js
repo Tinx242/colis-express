@@ -9,7 +9,7 @@ export function genererRapport(d, j, entrepot) {
   tmp += `Colis en stock : ${colisEnStock.length}\n`;
   let n = 0;
   for (let i = 0; i < colisEnStock.length; i++) {
-    if (colisEnStock[i].priorite == "express") n++;
+    if (colisEnStock[i].priorite === "express") n++;
   }
   tmp += `  dont express : ${n}\n`;
   let poidsTotal = 0;
@@ -23,7 +23,7 @@ export function genererRapport(d, j, entrepot) {
     if (colisEnStock[i].poids < 2) prix = 4.9;
     else if (colisEnStock[i].poids < 10) prix = 8.9;
     else prix = 14.9;
-    if (colisEnStock[i].priorite == "express") prix = prix * 1.5;
+    if (colisEnStock[i].priorite === "express") prix = prix * 1.5;
     valeur = valeur + prix;
   }
   tmp += `Valeur d'expédition estimée : ${valeur.toFixed(2)} €\n`;
@@ -37,9 +37,9 @@ export function genererRapport(d, j, entrepot) {
   // const anciens = d.filter((c) => c.statut === "livre");
   // tmp += "Livrés : " + anciens.length + "\n";
   tmp += "Répartition par statut :\n";
-  var compteParStatut = {};
-  for (var k = 0; k < listeColis.length; k++) {
-    if (compteParStatut[listeColis[k].statut] == undefined) compteParStatut[listeColis[k].statut] = 0;
+  const compteParStatut = {};
+  for (let k = 0; k < listeColis.length; k++) {
+    if (compteParStatut[listeColis[k].statut] === undefined) compteParStatut[listeColis[k].statut] = 0;
     compteParStatut[listeColis[k].statut]++;
   }
   for (const st of ["en_stock", "en_livraison", "livre", "retour"]) {
