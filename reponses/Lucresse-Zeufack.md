@@ -30,3 +30,16 @@ il y a 7 jours, donc je m'attends a `7`.
 `(c) => { c.id === id; }`. Avec des accolades, il faut écrire `return`. Sans `return`,
 elle renvoie toujours `undefined`, donc `find` ne trouve jamais le colis et renvoie
 `undefined`. 
+
+## C3. Commentaire faux et code mort
+
+**Commentaires faux :**
+- `src/rapport.js` : « trie les colis du plus récent au plus ancien », alors que
+  le code trie par poids décroissant (`b.poids - a.poids`).
+
+**Code mort :**
+- `src/rapport.js` : `const debug = false;` est déclarée mais jamais utilisée.
+
+**Pourquoi c'est gênant pour une équipe :** un collègue lit le commentaire
+plutôt que le code, il se fait une fausse idée et introduit un bug.
+Le code mort encombre la lecture, fait perdre du temps
