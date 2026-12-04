@@ -47,12 +47,47 @@ export function joursEnStock(colisCible, aujourdHui) {
  * Compte les colis par statut. Exemple : { en_stock: 3, livre: 1 }
  */
 export function compterParStatut(liste) {
-  var res = {};
-  for (var i = 0; i < liste.length; i++) {
+  const compterParStatut = {};
+
+  for(const colis of liste){
+    const statut = colis.statut;
+
+    if(compterParStatut[statut] === undefined){
+      compterParStatut[statut] = 0;
+    }
+
+    compterParStatut[statut]++;
+  }
+
+  return compterParStatut[statut]++;
+
+}
+
+ /*export function compterParStatut(liste) {
+  const compterParStatut = {};
+ 
+ for (var i = 0; i < liste.length; i++) {
     if (res[liste[i].statut] == undefined) {
       res[liste[i].statut] = 0;
     }
     res[liste[i].statut] = res[liste[i].statut] + 1;
   }
   return res;
+}*/
+
+
+
+//Reecriture propre de la fonction compterParStatut
+export function compterParStatut(liste) {
+  const resultat = {};
+
+  liste.forEach((colis) => {
+    if (resultat[colis.statut] === undefined) {
+      resultat[colis.statut] = 0;
+    }
+
+    resultat[colis.statut]++;
+  });
+
+  return resultat;
 }
