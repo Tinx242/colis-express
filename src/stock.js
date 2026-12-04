@@ -1,9 +1,12 @@
 /**
  * Renvoie le colis qui porte cet identifiant, ou undefined s'il n'existe pas.
  */
+
 export function trouverColis(liste, id) {
-  return liste.find((c) => { c.id === id; });
+  return liste.find((c) => { return c.id === id; });
 }
+
+
 
 /**
  * Renvoie les colis qui ont le statut demandé.

@@ -7,8 +7,9 @@ const AUJOURDHUI = "2026-12-04";
 
 console.log(genererRapport(colis, AUJOURDHUI, ENTREPOT));
 
-const recherche = trouverColis(colis, "CX-1015");
-console.log("Recherche CX-1015 :", recherche);
+const recherche = trouverColis(colis, "CX-1003");
+console.log("Recherche CX-1003 :", recherche);
+
 console.log("Prix d'envoi :", recherche ? calculerPrix(recherche) : "colis introuvable");
 
 // === Nouvelles fonctionnalités ===
