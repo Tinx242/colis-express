@@ -7,4 +7,6 @@ B1. Trois mauvaises pratiques : 1 - Nom de variables pas tres explicites. Correc
                                 3- Utilisation de "==" au lieu de "===", comparaison de type sans comparaison de valeur. Correction : Utilisé "===" pour comparer le type et la valeur sans conversion
 
 
+B2. La cause de ce bug est le manque de return dans la fonction. Ce se return, le code execute une fonction qui ne retourne rien
+
 
