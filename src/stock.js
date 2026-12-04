@@ -48,17 +48,7 @@ export function joursEnStock(colisCible, aujourdHui) {
  */
 
 
- /*export function compterParStatut(liste) {
-  const compterParStatut = {};
- 
- for (var i = 0; i < liste.length; i++) {
-    if (res[liste[i].statut] == undefined) {
-      res[liste[i].statut] = 0;
-    }
-    res[liste[i].statut] = res[liste[i].statut] + 1;
-  }
-  return res;
-}*/
+
 
 
 
