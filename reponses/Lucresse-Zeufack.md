@@ -18,3 +18,15 @@ Découpage :
 - `formaterColisLourds(liste)` et `formaterRepartition(compte)` : mise en forme des lignes
 - `genererRapport` appele les fonctions et assemble le texte.
 
+## C2. `joursEnStock(trouverColis(colis, "CX-1010"), "2026-12-04")`
+
+**Sans exécuter :** CX-1010 est arrivé le 2026-11-27. Du 27 novembre au 4 décembre,
+il y a 7 jours, donc je m'attends a `7`.
+
+**Après vérification :** j'avais faux :
+`TypeError: Cannot read properties of undefined (reading 'dateArrivee')`.
+
+**Pourquoi :** dans `trouverColis`, la fonction passée à `find` est
+`(c) => { c.id === id; }`. Avec des accolades, il faut écrire `return`. Sans `return`,
+elle renvoie toujours `undefined`, donc `find` ne trouve jamais le colis et renvoie
+`undefined`. 
