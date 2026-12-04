@@ -14,7 +14,7 @@ export function trouverColis(liste, id) {
  */
 export const filtrerParStatut = (liste, statut) => liste.filter((c) => c.statut === statut);
 
-//Changement du nom getColisLivres en listeColisEnStock
+//Changement du nom de la methode getColisLivres en listeColisEnStock.
 export function listeColisEnStock(liste) {
   return liste.filter((c) => c.statut === "en_stock");
 }
