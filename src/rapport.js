@@ -1,13 +1,12 @@
-import { getColisLivres } from "./stock.js";
-import { calculerPrix } from "./tarifs.js";
+import { listeColisEnStock } from "./stock.js";
 
 // Génère le rapport de stock
 export function genererRapport(d, j, entrepot) {
   let tmp = "";
  
   tmp += `=== Rapport de stock · Entrepôt ${entrepot} · ${j} ===\n`;
-  const colisEnStock = getColisLivres(d);
-  tmp += `Colis en stock : ${colisEnStock.length}\n`;
+  const x = listeColisEnStock(d);
+  tmp += `Colis en stock : ${x.length}\n`;
   let n = 0;
   for (let i = 0; i < colisEnStock.length; i++) {
     if (colisEnStock[i].priorite === "express") n++;
