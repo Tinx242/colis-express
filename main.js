@@ -12,5 +12,8 @@ console.log("Recherche CX-1003 :", recherche);
 
 console.log("Prix d'envoi :", recherche ? calculerPrix(recherche) : "colis introuvable");
 
+const king = (poidsTotal(filtrerParStatut(colis, "retour")));
+console.log(king);
+
 // === Nouvelles fonctionnalités ===
 // Partie 3 : chaque fonctionnalité affiche ici son résultat.
