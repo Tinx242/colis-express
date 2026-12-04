@@ -10,7 +10,7 @@ export function calculerPrix(c) {
   let p;
   if (c.poids < 2) {
     p = 4.9;
-  } else if (c.poids <= 10) {
+  } else if (c.poids < 10) {
     p = 8.9;
   } else {
     p = 14.9;
