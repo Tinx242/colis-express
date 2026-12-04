@@ -1,4 +1,5 @@
 import { getColisLivres } from "./stock.js";
+import { calculerPrix } from "./tarifs.js";
 
 // Génère le rapport de stock
 export function genererRapport(d, j, entrepot) {
@@ -18,13 +19,8 @@ export function genererRapport(d, j, entrepot) {
   }
   tmp += `Poids total en stock : ${Math.round(poidsTotal * 10) / 10} kg\n`;
   let valeur = 0;
-  for (let i = 0; i < colisEnStock.length; i++) {
-    let prix;
-    if (colisEnStock[i].poids < 2) prix = 4.9;
-    else if (colisEnStock[i].poids < 10) prix = 8.9;
-    else prix = 14.9;
-    if (colisEnStock[i].priorite === "express") prix = prix * 1.5;
-    valeur = valeur + prix;
+    for (const colis of colisEnStock) {
+    valeur = valeur + calculerPrix(colis);
   }
   tmp += `Valeur d'expédition estimée : ${valeur.toFixed(2)} €\n`;
   // trie les colis du plus récent au plus ancien
