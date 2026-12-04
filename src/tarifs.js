@@ -6,17 +6,25 @@
  * @param {object} c un colis
  * @returns {number} le prix en centimes
  */
+const POIDS_PETIT = 2;
+const POIDS_MOYEN = 10;
+const PRIX_PETIT = 4.9;
+const PRIX_MOYEN = 8.9;
+const PRIX_GRAND = 14.9;
+const EXPRESS = 1.5;
+const CENTIMES = 100;
+
 export function calculerPrix(colis) {
   let prix;
-  if (colis.poids < 2) {
-    prix = 4.9;
-  } else if (colis.poids < 10) {
-    prix = 8.9;
+  if (colis.poids < POIDS_PETIT) {
+    prix = PRIX_PETIT;
+  } else if (colis.poids < POIDS_MOYEN) {
+    prix = PRIX_MOYEN;
   } else {
-    prix = 14.9;
+    prix = PRIX_GRAND;
   }
   if (colis.priorite === "express") {
-    prix = prix * 1.5;
+    prix = prix * EXPRESS;
   }
-  return Math.round(prix * 100) / 100;
+  return Math.round(prix * CENTIMES) / CENTIMES;
 }
