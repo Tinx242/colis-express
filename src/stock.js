@@ -37,7 +37,7 @@ export function poidsTotal(liste) {
  * aujourdHui est une date au format "AAAA-MM-JJ".
  */
 
-//changement des noms de variables : c->colisCible, ms->nbreJours
+//changement des noms de variables : c->colisCible, ms->nbreJours.
 export function joursEnStock(colisCible, aujourdHui) {
   const nbreJours = new Date(aujourdHui) - new Date(colisCible.dateArrivee);
   return Math.floor(nbreJours / (1000 * 60 * 60 * 24));
