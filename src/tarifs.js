@@ -4,19 +4,27 @@
  * 10 kg et plus : 14,90 €. Un colis express coûte 50 % de plus.
  * Le résultat est arrondi au centime.
  * @param {object} c un colis
- * @returns {number} le prix en centimes
+ * @returns {number} le prix en euros
  */
-export function calculerPrix(c) {
-  let p;
-  if (c.poids < 2) {
-    p = 4.9;
-  } else if (c.poids <= 10) {
-    p = 8.9;
+const POIDS_PETIT = 2;
+const POIDS_MOYEN = 10;
+const PRIX_PETIT = 4.9;
+const PRIX_MOYEN = 8.9;
+const PRIX_GRAND = 14.9;
+const EXPRESS = 1.5;
+const CENTIMES = 100;
+
+export function calculerPrix(colis) {
+  let prix;
+  if (colis.poids < POIDS_PETIT) {
+    prix = PRIX_PETIT;
+  } else if (colis.poids < POIDS_MOYEN) {
+    prix = PRIX_MOYEN;
   } else {
-    p = 14.9;
+    prix = PRIX_GRAND;
   }
-  if (c.priorite === "express") {
-    p = p * 1.5;
+  if (colis.priorite === "express") {
+    prix = prix * EXPRESS;
   }
-  return Math.round(p * 100) / 100;
+  return Math.round(prix * CENTIMES) / CENTIMES;
 }
