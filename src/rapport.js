@@ -28,8 +28,8 @@ export function genererRapport(d, j, entrepot) {
   }
   tmp += `Valeur d'expédition estimée : ${valeur.toFixed(2)} €\n`;
   // trie les colis du plus récent au plus ancien
-  listeColis.sort((a, b) => b.poids - a.poids);
-  const colisLourd = listeColis.filter((colis) => colis.statut === "en_stock").slice(0, 3);
+  const colisTrie = [...listeColis].sort((a, b) => b.poids - a.poids);
+  const colisLourd = colisTrie.filter((colis) => colis.statut === "en_stock").slice(0, 3);
   tmp += "Colis les plus lourds :\n";
   colisLourd.forEach((colis, index) => {
     tmp += `  ${index + 1}. ${colis.id} · ${colis.poids} kg · ${colis.destinataire.nom} (${colis.destinataire.ville})\n`;
