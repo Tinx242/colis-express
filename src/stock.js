@@ -2,6 +2,7 @@
  * Renvoie le colis qui porte cet identifiant, ou undefined s'il n'existe pas.
  */
 
+//Correction  de la methode "trouver colis" en ajoutant un return apres les alcollades
 export function trouverColis(liste, id) {
   return liste.find((c) => { return c.id === id; });
 }
