@@ -4,7 +4,7 @@
  * 10 kg et plus : 14,90 €. Un colis express coûte 50 % de plus.
  * Le résultat est arrondi au centime.
  * @param {object} c un colis
- * @returns {number} le prix en centimes
+ * @returns {number} le prix en euros
  */
 const POIDS_PETIT = 2;
 const POIDS_MOYEN = 10;
