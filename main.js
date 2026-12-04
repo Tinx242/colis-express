@@ -15,7 +15,5 @@ console.log("Prix d'envoi :", recherche ? calculerPrix(recherche) : "colis intro
 /*const king = (poidsTotal(filtrerParStatut(colis, "retour")));
 console.log(king);*/
 
-console.log(joursEnStock(colisCible, aujourdHui));
-
 // === Nouvelles fonctionnalités ===
 // Partie 3 : chaque fonctionnalité affiche ici son résultat.
